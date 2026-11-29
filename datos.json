@@ -1,0 +1,83 @@
+{
+  "resumen": {
+    "total": 5096.2,
+    "por_mes": {
+      "2026-10": 2130.9,
+      "2026-11": 2965.3
+    }
+  },
+  "registros": [
+    {
+      "fecha": "2026-11-20",
+      "monto": 899.0,
+      "categoria": "otros",
+      "descripcion": "Audífonos"
+    },
+    {
+      "fecha": "2026-11-12",
+      "monto": 450.0,
+      "categoria": "hogar",
+      "descripcion": "Luz e internet"
+    },
+    {
+      "fecha": "2026-11-08",
+      "monto": 60.0,
+      "categoria": "transporte",
+      "descripcion": "Uber"
+    },
+    {
+      "fecha": "2026-11-05",
+      "monto": 310.8,
+      "categoria": "comida",
+      "descripcion": "Súper semanal"
+    },
+    {
+      "fecha": "2026-11-03",
+      "monto": 45.5,
+      "categoria": "comida",
+      "descripcion": "Tacos"
+    },
+    {
+      "fecha": "2026-11-01",
+      "monto": 1200.0,
+      "categoria": "hogar",
+      "descripcion": "Renta de noviembre"
+    },
+    {
+      "fecha": "2026-10-27",
+      "monto": 260.0,
+      "categoria": "comida",
+      "descripcion": "Restaurante con amigos"
+    },
+    {
+      "fecha": "2026-10-18",
+      "monto": 95.4,
+      "categoria": "salud",
+      "descripcion": "Farmacia"
+    },
+    {
+      "fecha": "2026-10-15",
+      "monto": 1200.0,
+      "categoria": "hogar",
+      "descripcion": "Renta de octubre"
+    },
+    {
+      "fecha": "2026-10-10",
+      "monto": 75.0,
+      "categoria": "ocio",
+      "descripcion": "Cine"
+    },
+    {
+      "fecha": "2026-10-04",
+      "monto": 320.5,
+      "categoria": "comida",
+      "descripcion": "Súper semanal"
+    },
+    {
+      "fecha": "2026-10-02",
+      "monto": 180.0,
+      "categoria": "transporte",
+      "descripcion": "Gasolina"
+    }
+  ]
+}
