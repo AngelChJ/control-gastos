@@ -25,7 +25,7 @@ Quería una forma sencilla de ver en qué se va mi dinero sin depender de una ap
 
 ```bash
 # 1. Clona el repositorio y entra a la carpeta
-git clone https://github.com/TU-USUARIO/control-gastos.git
+git clone https://github.com/angelchj/control-gastos.git
 cd control-gastos
 
 # 2. Valida gastos.csv y genera datos.json
