@@ -93,6 +93,6 @@ Desarrollé el proyecto con ayuda de Claude (IA de Anthropic). Estas son las dec
 ### Decisión 4: Verificación y publicación por etapas
 
 - **Qué le pedí a la IA:** saber si al subir los archivos la página ya funcionaría en GitHub Pages, y los comandos para subirla desde la terminal del IDE.
-- **Qué me indicó:** subir el contenido de la carpeta y no la carpeta completa, porque `index.html` debe estar en la raíz del repositorio. También me explicó que la demo quedaría en `TU-USUARIO.github.io/control-gastos/` y que mi página personal va en un repositorio aparte.
+- **Qué me indicó:** subir el contenido de la carpeta y no la carpeta completa, porque `index.html` debe estar en la raíz del repositorio. También me explicó que la demo quedaría en `https://angelchj.github.io/control-gastos/` y que mi página personal va en un repositorio aparte.
 - **Qué decidí:** subir el proyecto en varios commits (script, pruebas, página y documentación) en lugar de uno solo, para que el historial muestre cómo evolucionó. Antes de publicar, la IA probó la página en un navegador automático (agregar, recargar, filtrar, eliminar y exportar) y encontró que en celular las fechas de la tabla se partían en dos líneas, así que se corrigió.
 - **Por qué:** un historial por etapas permite revisar cada cambio por separado, y probar antes de publicar evita subir errores que solo aparecen en ciertas pantallas.
