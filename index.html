@@ -1,431 +1,397 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control de gastos</title>
-  <!-- SheetJS: genera el archivo .xlsx en el navegador -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <title>Angel Eliseo Choperena Jiménez | Ingeniería en Seguridad Informática y Redes</title>
+  <meta name="description"
+    content="Portafolio de Angel Eliseo Choperena Jiménez, estudiante de Ingeniería en Seguridad Informática y Redes en la UMAD.">
   <style>
     :root {
-      --fondo: #f5f6fa;
-      --tarjeta: #ffffff;
-      --texto: #222222;
-      --secundario: #666666;
-      --acento: #2e7d6b;
-      --acento-oscuro: #22604f;
-      --borde: #e2e4ea;
-      --error: #a33333;
-      --exito: #2e7d6b;
+      --fondo: #f6f7f9;
+      --superficie: #ffffff;
+      --texto: #1c2430;
+      --secundario: #5b6676;
+      --acento: #1f6f8b;
+      --acento-suave: #e6f1f5;
+      --borde: #e1e5eb;
+      --oscuro: #0f1b2a;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--texto);
       background: var(--fondo);
+    }
+
+    a {
+      color: var(--acento);
+    }
+
+    .contenedor {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navegación */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    nav .contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    nav .marca {
+      font-weight: 700;
+      text-decoration: none;
       color: var(--texto);
     }
-    main { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
-    h1 { margin: 0; }
-    h2 { margin: 0 0 12px; font-size: 1.15rem; }
-    .encabezado { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select, button { font: inherit; font-size: 1rem; }
-    input, select { padding: 7px 10px; border: 1px solid var(--borde); border-radius: 6px; background: #fff; width: 100%; }
-    .acciones select { width: auto; }
-    button {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 6px;
-      background: var(--acento);
-      color: #fff;
-      cursor: pointer;
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
     }
-    button:hover { background: var(--acento-oscuro); }
-    button.secundario { background: #fff; color: var(--acento); border: 1px solid var(--acento); }
-    button.secundario:hover { background: #eef6f4; }
-    button.eliminar { background: transparent; color: var(--error); padding: 4px 8px; }
-    button.eliminar:hover { background: #fbecec; }
-    .formulario { display: grid; grid-template-columns: 150px 130px 150px 1fr auto; gap: 10px; align-items: end; }
-    .formulario label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--secundario); }
-    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .tarjeta, .seccion {
-      background: var(--tarjeta);
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--secundario);
+      font-size: 0.95rem;
+    }
+
+    nav ul a:hover {
+      color: var(--acento);
+    }
+
+    /* Portada */
+    header.portada {
+      background: var(--oscuro);
+      color: #fff;
+      padding: 72px 0 64px;
+    }
+
+    .portada .etiqueta {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      color: #7cc4dc;
+      font-size: 0.9rem;
+      margin: 0 0 12px;
+    }
+
+    .portada h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+
+    .portada .subtitulo {
+      font-size: 1.15rem;
+      color: #c9d3df;
+      margin: 0 0 28px;
+      max-width: 620px;
+    }
+
+    .botones {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      background: #fff;
+      color: var(--oscuro);
+    }
+
+    .boton.contorno {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #5d6e82;
+    }
+
+    .boton:hover {
+      opacity: 0.9;
+    }
+
+    /* Secciones */
+    section {
+      padding: 56px 0;
+    }
+
+    section+section {
+      border-top: 1px solid var(--borde);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 0 0 24px;
+    }
+
+    h2::before {
+      content: "// ";
+      color: var(--acento);
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 400;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .tarjeta {
+      background: var(--superficie);
       border: 1px solid var(--borde);
       border-radius: 10px;
-      padding: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
     }
-    .tarjeta .etiqueta { display: block; font-size: 0.85rem; color: var(--secundario); }
-    .tarjeta .valor { font-size: 1.5rem; font-weight: 600; }
-    .seccion { margin-bottom: 20px; overflow-x: auto; }
-    .barra-fila { display: grid; grid-template-columns: 120px 1fr 110px; gap: 10px; align-items: center; margin: 8px 0; }
-    .pista { background: #eceef3; border-radius: 4px; height: 14px; overflow: hidden; }
-    .relleno { background: var(--acento); height: 100%; }
-    .monto { text-align: right; white-space: nowrap; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--borde); }
-    td:first-child { white-space: nowrap; }
-    .aviso { min-height: 1.2em; margin: 0 0 12px; }
-    .aviso.error { color: var(--error); }
-    .aviso.ok { color: var(--exito); }
-    .vacio { color: var(--secundario); font-style: italic; }
-    .nota { font-size: 0.85rem; color: var(--secundario); margin: 10px 0 0; }
-    @media (max-width: 720px) {
-      .formulario { grid-template-columns: 1fr 1fr; }
-      .formulario .campo-descripcion, .formulario button { grid-column: 1 / -1; }
-      .barra-fila { grid-template-columns: 90px 1fr 90px; }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .rejilla .tarjeta {
+      margin-bottom: 0;
+    }
+
+    .meta {
+      color: var(--secundario);
+      font-size: 0.92rem;
+      margin: 0 0 10px;
+    }
+
+    .tarjeta p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.lista {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.lista li {
+      margin: 4px 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      background: var(--acento-suave);
+      color: var(--acento);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .proyecto.destacado {
+      border-left: 4px solid var(--acento);
+    }
+
+    .enlaces {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--oscuro);
+      color: #c9d3df;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #7cc4dc;
+    }
+
+    @media (max-width: 600px) {
+      header.portada {
+        padding: 48px 0 44px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <div class="encabezado">
-      <h1>Control de gastos</h1>
-      <div class="acciones">
-        <label>Mes:
-          <select id="filtro-mes"></select>
-        </label>
-        <button type="button" id="exportar">Exportar a Excel</button>
+  <nav>
+    <div class="contenedor">
+      <a class="marca" href="#inicio">Angel Choperena</a>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="portada" id="inicio">
+    <div class="contenedor">
+      <p class="etiqueta">$ whoami</p>
+      <h1>Angel Eliseo Choperena Jiménez</h1>
+      <p class="subtitulo">Estudiante de 7.º semestre de Ingeniería en Seguridad Informática y Redes en la UMAD.</p>
+      <div class="botones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a class="boton contorno" href="https://github.com/angelchj" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
+  </header>
 
-    <p id="aviso" class="aviso" role="status"></p>
-
-    <section class="seccion">
-      <h2>Nuevo gasto</h2>
-      <form id="form-gasto" class="formulario">
-        <label>Fecha
-          <input type="date" id="fecha" required>
-        </label>
-        <label>Monto (MXN)
-          <input type="number" id="monto" min="0.01" step="0.01" placeholder="0.00" required>
-        </label>
-        <label>Categoría
-          <select id="categoria" required>
-            <option value="comida">Comida</option>
-            <option value="transporte">Transporte</option>
-            <option value="hogar">Hogar</option>
-            <option value="salud">Salud</option>
-            <option value="ocio">Ocio</option>
-            <option value="otros">Otros</option>
-          </select>
-        </label>
-        <label class="campo-descripcion">Descripción
-          <input type="text" id="descripcion" maxlength="120" placeholder="Ej. Súper semanal">
-        </label>
-        <button type="submit">Agregar</button>
-      </form>
-      <p class="nota">Los gastos se guardan en este navegador. Exporta a Excel de vez en cuando como respaldo.</p>
+  <main>
+    <section id="sobre-mi">
+      <div class="contenedor">
+        <h2>Sobre mí</h2>
+        <div class="tarjeta">
+          <p>Soy estudiante de Ingeniería en Seguridad Informática y Redes en la Universidad Madero (UMAD), actualmente
+            en 7.º semestre. Mi formación se centra en redes, seguridad de la información y desarrollo de software.</p>
+          <p>Me complementé con cursos de Cisco en redes (CCNA) y programación en Python, y con formación en la nube de
+            AWS. Además de lo académico, me gusta aplicar lo que aprendo en proyectos reales: he desarrollado un sitio
+            web para un cliente y aplicaciones propias orientadas a resolver problemas cotidianos.</p>
+        </div>
+      </div>
     </section>
 
-    <div class="tarjetas" id="tarjetas"></div>
+    <section id="formacion">
+      <div class="contenedor">
+        <h2>Formación</h2>
 
-    <section class="seccion">
-      <h2>Por categoría</h2>
-      <div id="categorias"></div>
+        <div class="tarjeta">
+          <h3>Ingeniería en Seguridad Informática y Redes</h3>
+          <p class="meta">Universidad Madero (UMAD) · Cursando 7.º semestre</p>
+          <p>Formación en redes de computadoras, seguridad de la información y programación.</p>
+        </div>
+
+        <div class="rejilla">
+          <div class="tarjeta">
+            <h3>Cursos y preparación</h3>
+            <ul class="lista">
+              <li>CCNA (Cisco Networking Academy)</li>
+              <li>Python Essentials 1 y 2 (Cisco Networking Academy)</li>
+              <li>AWS (Amazon Web Services)</li>
+            </ul>
+          </div>
+          <div class="tarjeta">
+            <h3>Herramientas</h3>
+            <ul class="chips">
+              <li>Redes Cisco</li>
+              <li>AWS</li>
+              <li>Python (básico)</li>
+              <li>Java (básico)</li>
+              <li>HTML y CSS</li>
+              <li>Git y GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="seccion">
-      <h2>Por mes</h2>
-      <div id="meses"></div>
+    <section id="proyectos">
+      <div class="contenedor">
+        <h2>Proyectos</h2>
+
+        <article class="tarjeta proyecto destacado">
+          <h3>Control de gastos</h3>
+          <p class="meta">Proyecto personal · Python, HTML, CSS y JavaScript · 2026</p>
+          <p>Aplicación web para registrar gastos y ver en qué se va el dinero. Un script en Python valida los datos y
+            genera los datos iniciales; la página permite capturar y eliminar gastos, los guarda en el navegador,
+            muestra totales por categoría y por mes, y exporta todo a Excel.</p>
+          <div class="enlaces">
+            <a href="https://github.com/angelchj/control-gastos" target="_blank" rel="noopener">Repositorio en GitHub
+              →</a>
+            <a href="https://angelchj.github.io/control-gastos/" target="_blank" rel="noopener">Demo en vivo →</a>
+          </div>
+        </article>
+
+        <article class="tarjeta proyecto">
+          <h3>Aplicación de autoconocimiento y productividad</h3>
+          <p class="meta">Proyecto académico · 7.º semestre · 2026</p>
+          <p>Aplicación desarrollada durante este semestre para ayudar al usuario a conocerse mejor y organizar su
+            tiempo, combinando herramientas de reflexión personal con funciones de productividad.</p>
+        </article>
+
+        <article class="tarjeta proyecto">
+          <h3>Sitio web para coach de gimnasio</h3>
+          <p class="meta">Proyecto para cliente · 2026</p>
+          <p>Diseño y desarrollo de la página web de un coach de gimnasio para presentar sus servicios y facilitar que
+            nuevos clientes lo contacten.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="seccion">
-      <h2>Detalle</h2>
-      <table>
-        <thead>
-          <tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th class="monto">Monto</th><th></th></tr>
-        </thead>
-        <tbody id="detalle"></tbody>
-      </table>
+    <section id="contacto">
+      <div class="contenedor">
+        <h2>Contacto</h2>
+        <div class="tarjeta">
+          <p>¿Te interesa mi trabajo o quieres colaborar en un proyecto? Puedes encontrarme en:</p>
+          <div class="enlaces">
+            <a href="https://github.com/angelchj" target="_blank" rel="noopener">GitHub: angelchj</a>
+            <!-- Opcional: descomenta y agrega tu LinkedIn o correo
+            <a href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:tu-correo@ejemplo.com">Correo</a>
+            -->
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    const CLAVE_ALMACEN = "control-gastos-registros";
-    const CATEGORIAS = ["comida", "transporte", "hogar", "salud", "ocio", "otros"];
-    const formatoMoneda = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
-
-    let registros = [];
-    let mesSeleccionado = "todos";
-
-    // ---------- Utilidades ----------
-
-    function elemento(tag, texto, clase) {
-      const el = document.createElement(tag);
-      el.textContent = texto;
-      if (clase) el.className = clase;
-      return el;
-    }
-
-    function mostrarAviso(texto, tipo = "error") {
-      const aviso = document.getElementById("aviso");
-      aviso.textContent = texto;
-      aviso.className = `aviso ${tipo}`;
-    }
-
-    function nuevoId() {
-      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    }
-
-    function redondear(valor) {
-      return Math.round(valor * 100) / 100;
-    }
-
-    function hoyISO() {
-      const hoy = new Date();
-      hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
-      return hoy.toISOString().slice(0, 10);
-    }
-
-    // Suma los montos agrupando con la función clave (por ejemplo, por categoría o por mes).
-    function sumarPor(lista, clave) {
-      const grupos = {};
-      lista.forEach(r => {
-        const k = clave(r);
-        grupos[k] = redondear((grupos[k] || 0) + r.monto);
-      });
-      return grupos;
-    }
-
-    // Mismas reglas que validar_fila() en procesar_gastos.py.
-    function validarRegistro(r) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)) return "La fecha no es válida.";
-      if (!Number.isFinite(r.monto) || r.monto <= 0) return "El monto debe ser un número mayor que cero.";
-      if (!CATEGORIAS.includes(r.categoria)) return "La categoría no es válida.";
-      return null;
-    }
-
-    // ---------- Almacenamiento local ----------
-
-    function leerLocal() {
-      try {
-        const texto = localStorage.getItem(CLAVE_ALMACEN);
-        if (texto === null) return null;
-        const lista = JSON.parse(texto);
-        return Array.isArray(lista) ? lista : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function guardarLocal() {
-      try {
-        localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(registros));
-        return true;
-      } catch {
-        mostrarAviso("No se pudo guardar en este navegador (¿modo privado o almacenamiento lleno?).");
-        return false;
-      }
-    }
-
-    // ---------- Acciones del usuario ----------
-
-    function agregarGasto(evento) {
-      evento.preventDefault();
-      const nuevo = {
-        id: nuevoId(),
-        fecha: document.getElementById("fecha").value,
-        monto: redondear(parseFloat(document.getElementById("monto").value)),
-        categoria: document.getElementById("categoria").value,
-        descripcion: document.getElementById("descripcion").value.trim(),
-      };
-
-      const error = validarRegistro(nuevo);
-      if (error) {
-        mostrarAviso(error);
-        return;
-      }
-
-      registros.push(nuevo);
-      if (guardarLocal()) mostrarAviso("Gasto agregado.", "ok");
-
-      // Conserva fecha y categoría para capturar varios gastos seguidos.
-      document.getElementById("monto").value = "";
-      document.getElementById("descripcion").value = "";
-      document.getElementById("monto").focus();
-      actualizar();
-    }
-
-    function eliminarGasto(id) {
-      if (!confirm("¿Eliminar este gasto?")) return;
-      registros = registros.filter(r => r.id !== id);
-      if (guardarLocal()) mostrarAviso("Gasto eliminado.", "ok");
-      actualizar();
-    }
-
-    function exportarExcel() {
-      if (typeof XLSX === "undefined") {
-        mostrarAviso("No se cargó la librería para Excel. Revisa tu conexión a internet y recarga la página.");
-        return;
-      }
-      if (registros.length === 0) {
-        mostrarAviso("No hay gastos para exportar.");
-        return;
-      }
-
-      // Hoja 1: todos los gastos, del más antiguo al más reciente.
-      const ordenados = [...registros].sort((a, b) => a.fecha.localeCompare(b.fecha));
-      const filas = ordenados.map(r => ({
-        Fecha: r.fecha,
-        Categoría: r.categoria,
-        Descripción: r.descripcion,
-        Monto: r.monto,
-      }));
-      const hojaGastos = XLSX.utils.json_to_sheet(filas);
-      hojaGastos["!cols"] = [{ wch: 12 }, { wch: 14 }, { wch: 40 }, { wch: 12 }];
-      for (let fila = 2; fila <= filas.length + 1; fila++) {
-        if (hojaGastos[`D${fila}`]) hojaGastos[`D${fila}`].z = "#,##0.00";
-      }
-
-      // Hoja 2: totales por mes y total general.
-      const porMes = sumarPor(registros, r => r.fecha.slice(0, 7));
-      const resumen = Object.keys(porMes).sort().map(mes => ({ Mes: mes, Total: porMes[mes] }));
-      resumen.push({ Mes: "Total general", Total: redondear(registros.reduce((s, r) => s + r.monto, 0)) });
-      const hojaResumen = XLSX.utils.json_to_sheet(resumen);
-      hojaResumen["!cols"] = [{ wch: 16 }, { wch: 14 }];
-      for (let fila = 2; fila <= resumen.length + 1; fila++) {
-        if (hojaResumen[`B${fila}`]) hojaResumen[`B${fila}`].z = "#,##0.00";
-      }
-
-      const libro = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(libro, hojaGastos, "Gastos");
-      XLSX.utils.book_append_sheet(libro, hojaResumen, "Resumen");
-      XLSX.writeFile(libro, `gastos_${hoyISO()}.xlsx`);
-      mostrarAviso("Archivo de Excel descargado.", "ok");
-    }
-
-    // ---------- Dibujo de la página ----------
-
-    function pintarTarjetas(total, cantidad) {
-      const tarjetas = [
-        ["Total", formatoMoneda.format(total)],
-        ["Gastos registrados", String(cantidad)],
-        ["Promedio por gasto", cantidad ? formatoMoneda.format(total / cantidad) : "—"],
-      ].map(([etiqueta, valor]) => {
-        const caja = document.createElement("div");
-        caja.className = "tarjeta";
-        caja.append(elemento("span", etiqueta, "etiqueta"), elemento("span", valor, "valor"));
-        return caja;
-      });
-      document.getElementById("tarjetas").replaceChildren(...tarjetas);
-    }
-
-    // Una barra horizontal por grupo: de mayor a menor, o por clave si ordenarPorClave.
-    function pintarBarras(idContenedor, grupos, ordenarPorClave = false) {
-      const contenedor = document.getElementById(idContenedor);
-      const entradas = Object.entries(grupos);
-      if (entradas.length === 0) {
-        contenedor.replaceChildren(elemento("p", "Todavía no hay gastos.", "vacio"));
-        return;
-      }
-      entradas.sort(ordenarPorClave ? (a, b) => a[0].localeCompare(b[0]) : (a, b) => b[1] - a[1]);
-      const maximo = Math.max(...entradas.map(([, valor]) => valor));
-
-      const filas = entradas.map(([etiqueta, valor]) => {
-        const fila = document.createElement("div");
-        fila.className = "barra-fila";
-        const pista = document.createElement("div");
-        pista.className = "pista";
-        const relleno = document.createElement("div");
-        relleno.className = "relleno";
-        relleno.style.width = `${(valor / maximo) * 100}%`;
-        pista.append(relleno);
-        fila.append(elemento("span", etiqueta), pista, elemento("span", formatoMoneda.format(valor), "monto"));
-        return fila;
-      });
-      contenedor.replaceChildren(...filas);
-    }
-
-    function pintarDetalle(lista) {
-      const cuerpo = document.getElementById("detalle");
-      if (lista.length === 0) {
-        const fila = document.createElement("tr");
-        const celda = elemento("td", "No hay gastos en este periodo.", "vacio");
-        celda.colSpan = 5;
-        fila.append(celda);
-        cuerpo.replaceChildren(fila);
-        return;
-      }
-      const ordenados = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
-      const filas = ordenados.map(r => {
-        const fila = document.createElement("tr");
-        const celdaBoton = document.createElement("td");
-        const boton = elemento("button", "Eliminar", "eliminar");
-        boton.type = "button";
-        boton.dataset.id = r.id;
-        celdaBoton.append(boton);
-        fila.append(
-          elemento("td", r.fecha),
-          elemento("td", r.categoria),
-          elemento("td", r.descripcion),
-          elemento("td", formatoMoneda.format(r.monto), "monto"),
-          celdaBoton,
-        );
-        return fila;
-      });
-      cuerpo.replaceChildren(...filas);
-    }
-
-    function llenarFiltro() {
-      const select = document.getElementById("filtro-mes");
-      const meses = [...new Set(registros.map(r => r.fecha.slice(0, 7)))].sort().reverse();
-      if (mesSeleccionado !== "todos" && !meses.includes(mesSeleccionado)) mesSeleccionado = "todos";
-
-      select.replaceChildren(new Option("Todos los meses", "todos"), ...meses.map(m => new Option(m, m)));
-      select.value = mesSeleccionado;
-    }
-
-    function actualizar() {
-      llenarFiltro();
-      const delMes = mesSeleccionado === "todos"
-        ? registros
-        : registros.filter(r => r.fecha.startsWith(mesSeleccionado));
-      const total = redondear(delMes.reduce((suma, r) => suma + r.monto, 0));
-
-      pintarTarjetas(total, delMes.length);
-      pintarBarras("categorias", sumarPor(delMes, r => r.categoria));
-      pintarBarras("meses", sumarPor(registros, r => r.fecha.slice(0, 7)), true);
-      pintarDetalle(delMes);
-    }
-
-    // ---------- Inicio ----------
-
-    async function iniciar() {
-      let guardados = leerLocal();
-
-      // Primera visita: carga los datos de ejemplo que genera procesar_gastos.py.
-      if (guardados === null) {
-        guardados = [];
-        try {
-          const respuesta = await fetch("datos.json");
-          if (respuesta.ok) guardados = (await respuesta.json()).registros || [];
-        } catch {
-          // Sin datos de ejemplo (por ejemplo, al abrir el archivo con doble clic): se empieza vacío.
-        }
-      }
-
-      registros = guardados
-        .map(r => ({ ...r, id: r.id || nuevoId(), monto: Number(r.monto) }))
-        .filter(r => validarRegistro(r) === null);
-      guardarLocal();
-
-      document.getElementById("fecha").value = hoyISO();
-      document.getElementById("form-gasto").addEventListener("submit", agregarGasto);
-      document.getElementById("exportar").addEventListener("click", exportarExcel);
-      document.getElementById("filtro-mes").addEventListener("change", e => {
-        mesSeleccionado = e.target.value;
-        actualizar();
-      });
-      document.getElementById("detalle").addEventListener("click", e => {
-        const boton = e.target.closest("button[data-id]");
-        if (boton) eliminarGasto(boton.dataset.id);
-      });
-
-      actualizar();
-    }
-
-    iniciar();
-  </script>
+  <footer>
+    <div class="contenedor">
+      <p>© 2026 Angel Eliseo Choperena Jiménez · Publicado con <a href="https://pages.github.com/" target="_blank"
+          rel="noopener">GitHub Pages</a></p>
+    </div>
+  </footer>
 </body>
+
 </html>
